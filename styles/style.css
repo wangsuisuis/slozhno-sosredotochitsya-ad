@@ -1,5 +1,336 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
+/*
+  Основные стили проекта (mobile first).
+  Цветовые схемы: тёмная тема по умолчанию (variables.css),
+  переопределения — в dark.css и light.css.
+*/
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  font-weight: 400;
+  line-height: var(--line-height);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Декоративные уголки и общий блок со скруглёнными углами */
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before {
+  content: '';
+  position: absolute;
+  top: var(--decor-offset);
+  right: var(--decor-offset);
+  width: var(--decor-size);
+  height: var(--decor-size);
+  border-top: var(--decor-border);
+  border-right: var(--decor-border);
+}
+
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  bottom: var(--decor-offset);
+  left: var(--decor-offset);
+  width: var(--decor-size);
+  height: var(--decor-size);
+  border-bottom: var(--decor-border);
+  border-left: var(--decor-border);
+}
+
+/* Шапка */
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  height: 100vh;
+  min-height: 668px;
+  padding: var(--content-padding);
+}
+
+.header__theme-menu {
+  align-self: center;
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  padding: 0 12px;
+  border: 1px solid transparent;
+  color: var(--button-color);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: var(--line-height);
+  text-transform: lowercase;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--button-hover-border-color);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-bottom-color: var(--button-color);
+}
+
+.header__theme-menu-button_active {
+  border-color: var(--button-color);
+  pointer-events: none;
+}
+
+.header__rec {
+  position: absolute;
+  top: var(--decor-offset);
+  right: var(--decor-offset);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-color);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  text-transform: uppercase;
+}
+
+.header__rec::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 6px 2px var(--accent-color);
+}
+
+.header__title {
+  color: var(--title-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-weight: 700;
+  line-height: var(--title-line-height);
+  text-shadow: 4px 4px 0 var(--title-shadow-color);
+}
+
+.header__description {
+  align-self: center;
+  justify-self: end;
+  font-weight: 700;
+}
+
+.title-decor {
+  color: var(--accent-text-color);
+  background-color: var(--accent-color);
+}
+
+/* Основной контент */
+
+.main {
+  padding: var(--main-padding-block) var(--content-padding);
+}
+
+.section + .section {
+  margin-top: var(--section-gap);
+}
+
+.section_why,
+.section_how,
+.section_what {
+  display: grid;
+  gap: var(--gap);
+}
+
+.section_gallery {
+  display: grid;
+  gap: var(--text-gap);
+}
+
+.section__title {
+  color: var(--heading-color);
+  font-size: var(--font-size);
+  font-weight: 700;
+  line-height: var(--line-height);
+}
+
+.cards {
+  display: grid;
+  align-items: start;
+  gap: var(--gap);
+}
+
+.card {
+  display: grid;
+  gap: var(--text-gap);
+}
+
+.card__title {
+  font-size: var(--font-size);
+  font-weight: 700;
+  line-height: var(--line-height);
+}
+
+.card__title_regular {
+  font-weight: 400;
+}
+
+.card__text {
+  font-size: var(--font-size);
+  font-weight: 400;
+  line-height: var(--line-height);
+}
+
+.card__link {
+  color: inherit;
+  text-decoration: underline;
+  text-shadow: 2px 2px 0 var(--link-shadow-color);
+}
+
+.card__link:hover {
+  border-bottom: 1px solid currentColor;
+}
+
+.card__link:focus {
+  outline: none;
+}
+
+.card__link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+/* Галерея */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--text-gap);
+}
+
+.gallery__item {
+  display: block;
+}
+
+.gallery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Подвал */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  min-height: 668px;
+  padding: var(--content-padding);
+}
+
+.footer__title {
+  color: var(--title-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-weight: 700;
+  line-height: var(--title-line-height);
+  text-align: center;
+  text-shadow: 4px 4px 0 var(--title-shadow-color);
+}
+
+/* Планшет */
+
+@media (min-width: 768px) {
+  .header__title {
+    margin-left: -20px;
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__description {
+    width: 50%;
+  }
+
+  .section_why,
+  .section_how,
+  .section_what {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .section_what .cards {
+    grid-column: 1 / -1;
+  }
+
+  .section_gallery {
+    gap: var(--gap);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+
+  .gallery__item:nth-child(1) {
+    grid-column: span 2;
+  }
+
+  .gallery__item:nth-child(2) {
+    grid-row: span 2;
+  }
+
+  .gallery__item:nth-child(3) {
+    grid-row: span 2;
+  }
+
+  .gallery__item:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 1024px) {
+  .header__theme-menu {
+    align-self: start;
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .section_why,
+  .section_how,
+  .section_what {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section_why .cards,
+  .section_how .cards {
+    grid-column: span 2;
+  }
+
+  .section_what .cards {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

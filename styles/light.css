@@ -1,16 +1,44 @@
 /*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
+  Светлая тема: принудительно классом theme-light у корневого элемента
+  и автоматически — по выбору пользователя в системе.
 */
 
 :root.theme-light {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
+  --bg-color: #fff2fb;
+  --bg-image: url('../images/cover-image-light.png');
+  --text-color: #353430;
+  --heading-color: #353430;
+  --accent-color: #ff8dcb;
+  --accent-text-color: #353430;
+  --title-color: #ffc2e6;
+  --title-shadow-color: #ff0070;
+  --link-shadow-color: #ff8dcb;
+  --decor-color: #353430;
+  --button-color: #353430;
+  --button-hover-border-color: rgba(53, 52, 48, 0.4);
 }
 
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+:root.theme-light .header__rec {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #fff2fb;
+    --bg-image: url('../images/cover-image-light.png');
+    --text-color: #353430;
+    --heading-color: #353430;
+    --accent-color: #ff8dcb;
+    --accent-text-color: #353430;
+    --title-color: #ffc2e6;
+    --title-shadow-color: #ff0070;
+    --link-shadow-color: #ff8dcb;
+    --decor-color: #353430;
+    --button-color: #353430;
+    --button-hover-border-color: rgba(53, 52, 48, 0.4);
+  }
+
+  :root:not(.theme-dark) .header__rec {
+    display: none;
+  }
 }

@@ -1,4 +1,43 @@
 /*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
+  Переменные проекта.
+  Здесь задана основная (тёмная) тема. Переопределения для светлой темы
+  находятся в light.css, принудительно включённая тёмная тема — в dark.css.
 */
+
+:root {
+  --bg-color: #000028;
+  --bg-image: url('../images/cover-image-dark.png');
+  --text-color: #f1b2ce;
+  --heading-color: #ff0070;
+  --accent-color: #ff0070;
+  --accent-text-color: #000028;
+  --title-color: #db00ff;
+  --title-shadow-color: #ff0070;
+  --link-shadow-color: #ff0070;
+  --decor-color: #ff0070;
+  --button-color: #ff0070;
+  --button-hover-border-color: rgba(255, 0, 112, 0.4);
+
+  --font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-size: 18px;
+  --line-height: 1.3;
+  --title-line-height: 0.83;
+
+  --gap: 20px;
+  --text-gap: 10px;
+  --section-gap: 50px;
+  --content-padding: 10px;
+  --main-padding-block: 40px;
+  --decor-offset: 10px;
+  --decor-size: 25px;
+  --decor-border: 1px solid var(--decor-color);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --content-padding: 20px;
+    --main-padding-block: 60px;
+    --section-gap: 80px;
+    --decor-offset: 20px;
+  }
+}
